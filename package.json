@@ -1,0 +1,51 @@
+{
+  "name": "@cipher-network/agent",
+  "version": "1.2.0",
+  "description": "Cryptographic identity SDK for autonomous AI agents on EVM chains",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/core/index.ts --format esm,cjs --dts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "compile": "hardhat compile",
+    "size-limit": "size-limit"
+  },
+  "dependencies": {
+    "ethers": "^6.9.2",
+    "tweetnacl": "^1.0.3",
+    "eventemitter3": "^5.0.1",
+    "uuid": "^9.0.1",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@size-limit/preset-small-lib": "^11.0.0",
+    "@types/node": "^20.11.0",
+    "@types/uuid": "^9.0.7",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "hardhat": "^2.19.4",
+    "size-limit": "^11.0.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "size-limit": [
+    { "path": "dist/index.mjs", "limit": "25 kB" }
+  ],
+  "license": "MIT",
+  "homepage": "https://cipher-network.xyz",
+  "repository": { "type": "git", "url": "https://github.com/cipher-network/cipher-network" },
+  "keywords": ["ai-agents", "did", "identity", "evm", "base", "escrow", "web3"]
+}
